@@ -296,7 +296,11 @@ async function workerTests() {
     check('B5 新进程收到原 argv + --no-open', JSON.stringify(argv) === JSON.stringify(['--profile', 'web', '--no-open']), JSON.stringify(argv))
     const serverLog = existsSync(join(logDir, 'server.log')) ? readFileSync(join(logDir, 'server.log'), 'utf8') : ''
     check('B6 新进程 stdout 落入 server.log', serverLog.includes('fake new dsh boot'), serverLog.slice(0, 120))
-    const rlog = existsSync(join(logDir, 'restart.log')) ? readFileSync(join(logDir, 'restart.log'), 'utf8') : ''
+    let rlog = ''
+    await waitFor(() => {
+      rlog = existsSync(join(logDir, 'restart.log')) ? readFileSync(join(logDir, 'restart.log'), 'utf8') : ''
+      return rlog.includes('exited') && rlog.includes('free') && rlog.includes('spawned new dsh') && rlog.includes('HEALTHY')
+    }, 3000).catch(() => {})
     check('B7 restart.log 记录退出→释放→spawn→HEALTHY', rlog.includes('exited') && rlog.includes('free') && rlog.includes('spawned new dsh') && rlog.includes('HEALTHY'), rlog.split('\n').slice(0, 3).join(' | '))
     killQuiet(newPid)
     newPid = 0
