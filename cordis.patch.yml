@@ -1,0 +1,12 @@
+# dsh-power-button —— 插件自带的 bundle 补丁层
+# 只负责把 host 半插入 dsh 的插件树；不碰 profile 的 cordis.patch.yml。
+#
+# 可调项：
+#   noOpen   重启时给新 dsh 追加 --no-open（默认 true）。旧标签页由遮罩轮询后自动刷新。
+#   delayMs  回完 HTTP 202 后等多久再调 appExit(0)（默认 150ms，给响应刷盘留时间）。
+- insert:
+    - id: power-control
+      name: 'dsh-power-button'
+      config:
+        noOpen: true
+        delayMs: 150

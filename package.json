@@ -1,0 +1,53 @@
+{
+  "name": "dsh-power-button",
+  "version": "0.1.0",
+  "description": "Apple-style power control for the dsh Web GUI: tap the sidebar glass pill to shut down dsh, slide it to restart.",
+  "meta": {
+    "title": "电源按钮",
+    "description": "侧栏页脚苹果风格电源控件：点按关机，右滑重启。"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "slots"
+      ],
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "scripts": {
+    "install-plugin": "node scripts/install.mjs",
+    "selftest": "node scripts/selftest.mjs",
+    "preview": "node scripts/preview.mjs"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "scripts"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "power",
+    "shutdown",
+    "restart"
+  ],
+  "license": "MIT"
+}
